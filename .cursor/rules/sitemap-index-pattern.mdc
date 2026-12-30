@@ -1,0 +1,27 @@
+---
+description: Always use the sitemap-index.xml pattern with sitemap.xml and image-sitemap.xml children
+alwaysApply: true
+---
+
+# Sitemap pattern (always)
+
+On every site for this user, ship this exact sitemap set. Do not invent alternate names.
+
+| Role | URL |
+| --- | --- |
+| Main index | `/sitemap-index.xml` |
+| Pages child | `/sitemap.xml` |
+| Images child | `/image-sitemap.xml` |
+
+## Required behavior
+
+1. `robots.txt` `Sitemap:` must point to `/sitemap-index.xml` only.
+2. `/sitemap-index.xml` must list exactly these two children:
+   - `{site}/sitemap.xml`
+   - `{site}/image-sitemap.xml`
+3. `/sitemap.xml` is the page/post URL sitemap.
+4. `/image-sitemap.xml` is the image sitemap.
+5. Do **not** use `/index.xml`, `/sitemap_index.xml`, or a single combined sitemap as the submitted main map.
+6. When the user asks for the sitemap to submit in Search Console, give `https://{domain}/sitemap-index.xml`.
+
+Reference success pattern: `https://bn55apk.net.pk/sitemap-index.xml` with children `sitemap.xml` and `image-sitemap.xml`.
