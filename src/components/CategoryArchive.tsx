@@ -47,7 +47,7 @@ export async function generateCategoryArchiveMetadata({
     if (!name) return {};
     return buildSiteMetadata(
       name,
-      category?.description || `APK guides in ${name} on APK Demon.`,
+      category?.description || `APK guides in ${name} on VIP786.`,
       path
     );
   } catch {
@@ -55,7 +55,7 @@ export async function generateCategoryArchiveMetadata({
       catalogChild?.name || (parentSlug === "apps" ? "Apps" : "Games");
     return buildSiteMetadata(
       name,
-      `APK guides in ${name} on APK Demon.`,
+      `APK guides in ${name} on VIP786.`,
       path
     );
   }
@@ -125,7 +125,7 @@ export default async function CategoryArchive({
       buildCollectionPageSchema(
         pageUrl,
         name,
-        description || `APK guides in ${name} on APK Demon.`,
+        description || `APK guides in ${name} on VIP786.`,
         posts.map((post) => `${getSiteUrl().replace(/\/$/, "")}/${post.slug}`)
       ),
     ],

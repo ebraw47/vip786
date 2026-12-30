@@ -28,7 +28,7 @@ export default function ScrollTopBottom() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-[10.25rem] right-4 z-[60] flex flex-col gap-2 sm:bottom-[11.5rem] sm:right-6">
+    <div className="fixed bottom-[13.4rem] right-4 z-[60] flex flex-col gap-2 md:bottom-[11.5rem] md:right-6">
       <button
         type="button"
         onClick={scrollToTop}

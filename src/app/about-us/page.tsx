@@ -4,53 +4,38 @@ import { BRAND } from "@/lib/brand";
 import { buildSiteMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildSiteMetadata(
-  "About APK Demon",
-  "APK Demon is an independent editorial desk on apkdemon.com.pk. We write Android app and game APK guides for readers in Pakistan.",
+  "About VIP786 — Game Guide for Pakistan",
+  "VIP786.pro publishes the VIP786 Game APK guide for Pakistan: download, register, login, JazzCash deposit, and withdraw notes for adults 18+.",
   "/about-us"
 );
 
 export default function AboutUsPage() {
   return (
     <LegalPage
-      title="About APK Demon"
-      description="Why this site exists and where the line is drawn."
+      title="About VIP786"
+      description="What this brand site covers and where the line is drawn."
     >
       <p>
-        <strong>APK Demon</strong> publishes on {BRAND.domain}. The name is
-        literal: this is a meeting point, not an app store. Readers arrive
-        curious about an Android APK. They leave with an install path,
-        permission notes, and enough caveats to decide without being rushed.
+        <strong>VIP786</strong> on {BRAND.domain} is a guide site for the VIP786
+        Game Android app. Readers arrive looking for a download, a register
+        form, or a JazzCash cashier. They should leave with the live screens,
+        the install path, and enough risk notes to decide without being rushed.
       </p>
-      <h2 className="text-xl font-semibold text-foreground">What the desk does</h2>
-      <p>
-        We used to focus on earning games and Teen Patti titles. The desk now
-        covers a wider Android catalog — everyday apps and games that Pakistani
-        users search for: tools, social clients, entertainment, VPNs, racing,
-        puzzle, card, and the rest of the library. A finished guide usually
-        includes the package context and the screens you tap after install.
-        JazzCash or Easypaisa appear only when that app actually uses them.
-      </p>
+      <h2 className="text-xl font-semibold text-foreground">What this site does</h2>
       <ul className="list-disc space-y-2 pl-6">
-        <li>Write original install and first-run walkthroughs</li>
-        <li>Record what the app shows, not a slogan from another site</li>
-        <li>Flag permission prompts, account walls, and payment catches</li>
-        <li>Refresh a page when the APK flow or policy changes</li>
+        <li>Publish VIP786 APK download, register, login, deposit, and withdraw pages</li>
+        <li>Record what the red lobby and cashier show on the captured screens</li>
+        <li>Flag 18+ play, OTP risk, and reused payment QR codes</li>
+        <li>Refresh a page when the app flow changes</li>
       </ul>
-      <h2 className="text-xl font-semibold text-foreground">What the desk does not do</h2>
+      <h2 className="text-xl font-semibold text-foreground">What this site does not do</h2>
       <ul className="list-disc space-y-2 pl-6">
-        <li>We do not operate the apps or games we write about</li>
-        <li>We do not host binaries as a store or move reader money</li>
-        <li>We do not promise income, bonuses, or “sure win” results</li>
-        <li>We are not the developer unless a page says so in plain language</li>
+        <li>We do not operate the VIP786 game wallet or hold player funds</li>
+        <li>We do not promise income, bonuses, or sure-win results</li>
+        <li>We do not recover game accounts or reverse JazzCash transfers</li>
       </ul>
-      <h2 className="text-xl font-semibold text-foreground">Who it is for</h2>
       <p>
-        Adults in Pakistan who want English-language APK guidance before they
-        sideload an app or a game. The site is written in English. We do not
-        claim a second language we do not ship.
-      </p>
-      <p>
-        Editorial standards live on{" "}
+        Editorial notes live on{" "}
         <a href="/who-we-are" className="text-accent-bright hover:underline">
           Who We Are
         </a>

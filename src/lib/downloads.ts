@@ -1,3 +1,5 @@
+import { APP } from "@/lib/app";
+
 export type DownloadPlatform = {
   id: string;
   label: string;
@@ -7,15 +9,13 @@ export type DownloadPlatform = {
   primary?: boolean;
 };
 
-/**
- * Platform download targets. Replace href with a real APK / store URL when ready.
- */
 export const DOWNLOAD_PLATFORMS: DownloadPlatform[] = [
   {
     id: "android",
-    label: "Android",
+    label: "Download VIP786 APK",
     shortLabel: "APK",
-    href: "#android-games",
-    description: "Browse Android casino game guides",
+    href: APP.downloadUrl,
+    description: "Android APK for VIP786 Game",
+    primary: true,
   },
 ];

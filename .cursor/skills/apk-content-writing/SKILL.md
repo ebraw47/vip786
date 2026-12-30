@@ -5,7 +5,7 @@ description: >-
   Google APK article structure (Additional Info box, hook intro, Contents,
   features, pros/cons, install steps, FAQ, closing CTA). Use when the user
   gives a keyword/title like "2JBET", "Ben 10 APK", "write article", "write
-  content", "APK guide", or asks to draft a post for apkdemon.com.pk.
+  content", "APK guide", or asks to draft a post for vip786.pro.
 ---
 
 # APK Content Writing Skill
@@ -25,7 +25,7 @@ When the user provides **only a keyword** (or keyword + a few facts), write a fu
 
 ## Theme rules (unique per keyword — keep load light)
 
-Every new apkdemon keyword/post must feel visually distinct from the last ones. Do this with **CSS-only** themes (no heavy video, Lottie, big hero video, extra JS libraries, or multi-MB decorative assets).
+Every new vip786 keyword/post must feel visually distinct from the last ones. Do this with **CSS-only** themes (no heavy video, Lottie, big hero video, extra JS libraries, or multi-MB decorative assets).
 
 ### What must change per brand
 
@@ -174,9 +174,9 @@ Worth the download? / Bottom line / Must-try — end with clear download nudge
 - Light first-person OK (“in my experience”, “I tested this”) — don’t overdo
 - Pros/cons when the niche is casual casino/slots
 - No keyword stuffing; no fake “guaranteed win” claims
-- Target **1000–1500 words** for apkdemon.com.pk posts (hard range unless user overrides)
+- Target **1000–1500 words** for vip786.pro posts (hard range unless user overrides)
 
-## APK Demon frontmatter (when saving a post)
+## VIP786 frontmatter (when saving a post)
 
 ```yaml
 ---
@@ -196,11 +196,11 @@ appRequires: "Android N.N+"
 appPlatform: Android
 depositSummary: "{one line for chatbot — if real-money}"
 withdrawSummary: "{one line for chatbot — if real-money}"
-seoTitle: "{Name} APK Download for Android Pakistan | APK Demon"  # 30–65 chars
+seoTitle: "{Name} APK Download for Android Pakistan | VIP786"  # 30–65 chars
 seoDescription: "{120–160 chars — never under 120}"
 focusKeyword: "{keyword} apk"
 richSnippet: howto
-author: APK Demon
+author: VIP786
 ---
 ```
 
@@ -208,7 +208,7 @@ Set `heroTheme` to a **unique** key for this brand (existing or newly added). Ad
 
 ## SEO 100 (mandatory before wrap-up)
 
-**User standing order:** every new post must score **100%** on the on-page checklist in `.cursor/rules/apkdemon-seo-100.mdc` (16/16). Especially: `seoDescription` **120–160** chars, keyword in title/slug/intro/H2/alts, 1000–1500 words, FAQ, internal links, 18+ for real-money. Fix any miss in the same turn — do not ship at 94/100.
+**User standing order:** every new post must score **100%** on the on-page checklist in `.cursor/rules/vip786-seo-100.mdc` (16/16). Especially: `seoDescription` **120–160** chars, keyword in title/slug/intro/H2/alts, 1000–1500 words, FAQ, internal links, 18+ for real-money. Fix any miss in the same turn — do not ship at 94/100.
 
 ## Research checklist before drafting
 

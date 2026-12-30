@@ -5,38 +5,48 @@ import { BRAND } from "@/lib/brand";
 
 const faqs = [
   {
-    question: "What is APK Demon?",
+    question: "What is VIP786 Game?",
     answer:
-      "APK Demon is an independent editorial site on apkdemon.com.pk. We write Android APK install guides for apps and games that people in Pakistan actually search for — with install steps, permission notes, and payment caveats when they matter.",
+      "VIP786 Game is a Pakistan-facing Android lobby with a deep red UI, Aviator and slot tiles, JazzCash and EasyPaisa cashiers, and USDT crypto. This site documents the APK path on vip786.pro. Adults 18+ only.",
   },
   {
-    question: "Do you host or sell APK files?",
+    question: "How do I download the VIP786 APK?",
     answer:
-      "No. We publish guides and link to referral or official download paths when available. We are not an app store, and we do not operate the apps we cover.",
+      "Tap Download VIP786 APK on this site, allow Install unknown apps for that browser, then open the file from Downloads. Ranking pages disagree on version labels; this guide lists about 14 MB and Android 5.0+.",
   },
   {
-    question: "Are the guides free to read?",
+    question: "How do I register and log in?",
     answer:
-      "Yes. Browsing guides on APK Demon is free. Some third-party apps may ask for accounts, deposits, or subscriptions after you install — that is between you and that app.",
+      "The live form supports phone register and login with +92. You can use password or code, paste a referral if you have one, and tick the 18+ agreement. Forgot Password and Customer Service sit under the cream Login button.",
   },
   {
-    question: "Is sideloading safe?",
+    question: "Which payment methods does VIP786 show?",
     answer:
-      "Sideloading always carries risk. Prefer the download control on our guide page, read permission prompts, and avoid random WhatsApp APKs. Install unknown apps only from a source you trust.",
+      "Online deposit lists Scan with EasyPaisa, Scan with JazzCash, EasyPaisa and JazzCash in the Rs 100–50,000 band. Crypto lists USDT-TRC20 and USDT-ERC20. Withdraw receiving accounts list JazzCash and Easypaisa.",
   },
   {
-    question: "Why do some guides mention JazzCash, Easypaisa, or USDT?",
+    question: "Is VIP786 safe or legit?",
     answer:
-      "Only when that app actually shows those rails. We document what the wallet screen displays at the time of writing — including maintenance badges — so you are not guessing from another site’s screenshot.",
+      "No guide can mark VIP786 as 100% safe. Licence and ownership are not independently verified. Use this download path, never share OTP or wallet PIN, and treat play as paid entertainment. Adults 18+ only.",
   },
   {
-    question: "Do you guarantee earnings from games?",
+    question: "Do you guarantee bonuses or earnings?",
     answer:
-      "No. Real-money and casino-style titles are entertainment with risk. We never promise profits. Adults only where required — see our Responsible Gaming page.",
+      "No. Download, invite, first-deposit and VIP figures on banners are marketing until Promo lists wagering and expiry. Wins are never guaranteed.",
   },
   {
-    question: "How do I report a broken step or outdated page?",
-    answer: `Email ${BRAND.email} with the guide URL and what changed on your screen. We refresh pages when install flows or payment rails move.`,
+    question: "What is the minimum deposit and withdrawal?",
+    answer:
+      "The captured Online deposit field showed Min 100 ~ Max 50,000. Request withdrawal showed Min 200. Confirm the live cashier before you pay or cash out.",
+  },
+  {
+    question: "Can I install VIP786 on iPhone?",
+    answer:
+      "An Android APK does not install on iOS. Avoid unknown configuration profiles. Use an Android phone for the package documented on this site.",
+  },
+  {
+    question: "How do I report a wrong step on this site?",
+    answer: `Email ${BRAND.email} with the page URL and a screenshot of the live VIP786 screen. Account, OTP, and cash-out issues belong with in-app Customer Service.`,
   },
 ];
 
@@ -46,19 +56,20 @@ export default function LandingFaq() {
   return (
     <section id="faq" className="border-t border-border py-16 sm:py-20 md:py-24">
       <div className="mx-auto max-w-3xl px-5 sm:px-6">
-        <p className="section-label">Support</p>
+        <p className="section-label">FAQ</p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          FAQ
+          VIP786 Game questions
         </h2>
         <p className="mt-3 text-body">
-          Short answers about the desk. Email{" "}
+          Short answers for download, register, JazzCash deposit, and withdraw.
+          Email{" "}
           <a
             href={`mailto:${BRAND.email}`}
             className="font-medium text-accent-bright hover:text-white"
           >
             {BRAND.email}
           </a>{" "}
-          if you need a human.
+          if a screenshot on this site is outdated.
         </p>
 
         <div className="mt-10 divide-y divide-border border-y border-border">

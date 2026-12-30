@@ -370,12 +370,14 @@ export function buildPostSchemaGraph(
         title,
         description,
         featured?.url,
-        { value: rating.value, count: rating.count }
+        rating ? { value: rating.value, count: rating.count } : undefined
       )
     );
-    graph.push(
-      buildEditorialReviewSchema(pageUrl, title, description, rating.value)
-    );
+    if (rating) {
+      graph.push(
+        buildEditorialReviewSchema(pageUrl, title, description, rating.value)
+      );
+    }
   }
 
   return {

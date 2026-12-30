@@ -20,12 +20,12 @@ export async function generateMetadata({
   const base = !query
     ? buildSiteMetadata(
         "Search",
-        "Search APK Demon guides for Android apps and games.",
+        "Search VIP786 Game guides for download, login, deposit, and withdraw.",
         "/search"
       )
     : buildSiteMetadata(
         `Search: ${query}`,
-        `Results for “${query}” on APK Demon.`,
+        `Results for “${query}” on VIP786.`,
         `/search?q=${encodeURIComponent(query)}`
       );
   // Search is a utility UI — keep it out of the index (empty/zero-result soft 404s).

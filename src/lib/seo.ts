@@ -93,11 +93,18 @@ export function buildSiteMetadata(
       siteName: SITE_NAME,
       locale: BRAND.locale.replace("-", "_"),
       type: "website",
+      images: [
+        {
+          url: "/images/brand/og-cover.webp",
+          alt: "VIP786 Game logo with VIP786.PRO banner",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: ["/images/brand/og-cover.webp"],
     },
   };
 }

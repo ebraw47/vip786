@@ -33,5 +33,5 @@ alwaysApply: true
 
 ## SEO
 
-- Ship only when on-page checklist is **16/16 (100%)** — see `apkdemon-seo-100.mdc`.
+- Ship only when on-page checklist is **16/16 (100%)** — see the on-page SEO checklist rule.
 - On-page 100% is required; Google never guarantees ranking — maximize quality, uniqueness, and SERP-aligned content anyway.

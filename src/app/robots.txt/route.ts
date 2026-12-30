@@ -3,7 +3,7 @@ import { getSiteUrl } from "@/lib/seo";
 export const revalidate = 86400;
 
 function robotsBody(siteUrl: string): string {
-  return `# APK Demon robots.txt
+  return `# VIP786 robots.txt
 # AI / training preferences are expressed via bot-specific Disallow rules below.
 # (Content-Signal is intentionally omitted — it is not a standard robots.txt
 # directive and fails validators / Lighthouse.)

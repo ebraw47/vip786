@@ -13,17 +13,20 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Thin Games hub → only live archive (do NOT redirect dead genres/apps
-      // here — soft-redirecting unrelated URLs to casino looks like Soft 404).
-      { source: "/games", destination: "/games/casino", permanent: true },
-      // Legacy WP casino aliases only
-      { source: "/category/games", destination: "/games/casino", permanent: true },
-      { source: "/category/casino", destination: "/games/casino", permanent: true },
+      { source: "/games", destination: "/blog", permanent: true },
+      { source: "/games/casino", destination: "/blog", permanent: true },
+      { source: "/category/games", destination: "/blog", permanent: true },
+      { source: "/category/casino", destination: "/blog", permanent: true },
       {
         source: "/category/casino-games",
-        destination: "/games/casino",
+        destination: "/blog",
         permanent: true,
       },
+      { source: "/download", destination: "/download-vip786", permanent: true },
+      { source: "/register", destination: "/vip786-register", permanent: true },
+      { source: "/login", destination: "/vip786-login", permanent: true },
+      { source: "/deposit", destination: "/deposit-money-in-vip786", permanent: true },
+      { source: "/withdraw", destination: "/withdraw-money-from-vip786", permanent: true },
     ];
   },
   async headers() {

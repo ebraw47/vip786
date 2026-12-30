@@ -1,67 +1,57 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
-import SearchBar from "@/components/SearchBar";
+import MobileNav from "@/components/MobileNav";
 import { getSiteName } from "@/lib/seo";
+import { APP } from "@/lib/app";
 
 const links = [
-  { href: "/games/casino", label: "Games" },
+  { href: "/download-vip786", label: "Download" },
+  { href: "/vip786-register", label: "Register" },
+  { href: "/vip786-login", label: "Login" },
+  { href: "/deposit-money-in-vip786", label: "Deposit" },
+  { href: "/withdraw-money-from-vip786", label: "Withdraw" },
   { href: "/blog", label: "Guides" },
-  { href: "#faq", label: "FAQ" },
 ];
 
 export default function LandingHeader() {
   const siteName = getSiteName();
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
-      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-6">
+    <header className="site-header-bg sticky top-0 z-50 border-b border-border/70 md:absolute md:inset-x-0 md:top-0 md:border-b-0">
+      <div className="mx-auto flex h-[3.35rem] max-w-6xl items-center justify-between gap-3 px-4 md:h-20 md:px-6">
         <Link
           href="/"
           className="flex min-w-0 shrink-0 items-center"
           aria-label={siteName}
         >
-          <BrandLogo className="h-11 w-auto max-w-[min(58vw,260px)] object-contain object-left sm:h-14 sm:max-w-[320px]" />
+          <BrandLogo
+            priority
+            className="h-8 w-auto max-w-[min(58vw,220px)] object-contain object-left md:h-14 md:max-w-[320px]"
+          />
         </Link>
 
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
-          <SearchBar className="hidden min-[480px]:block" variant="landing" />
-
-          <nav className="hidden items-center gap-6 text-sm font-medium text-white/70 lg:flex">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="transition hover:text-white"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <Link
-            href="/search"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-accent hover:text-white min-[480px]:hidden"
-            aria-label="Search"
-          >
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden
+        <nav className="hidden items-center gap-4 text-sm font-medium text-white/80 xl:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="transition hover:text-white"
             >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
-            </svg>
-          </Link>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-          <Link
-            href="#download"
-            className="rounded-full bg-white px-4 py-2 text-xs font-bold text-ink transition hover:bg-accent-bright sm:text-sm"
+        <div className="flex items-center gap-2">
+          <a
+            href={APP.downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-download-classy hidden rounded-full px-4 py-2 text-xs font-bold md:inline-flex md:text-sm"
           >
             Download
-          </Link>
+          </a>
+          <MobileNav />
         </div>
       </div>
     </header>

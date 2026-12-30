@@ -7,7 +7,6 @@ import AnimatedPostHero from "@/components/AnimatedPostHero";
 import PostDownloadButton from "@/components/PostDownloadButton";
 import JsonLd from "@/components/JsonLd";
 import FadeIn from "@/components/motion/FadeIn";
-import { buildPostCatalogCrumbs } from "@/lib/categories";
 import { buildPostMetadata, getSiteName } from "@/lib/seo";
 import { buildPostSchemaGraph } from "@/lib/schema/builders";
 import { getPostAppFacts, getPostRating } from "@/lib/rating";
@@ -69,7 +68,8 @@ export default async function PostPage({ params }: PageProps) {
 
   const breadcrumbs = [
     { label: getSiteName(), href: "/" },
-    ...buildPostCatalogCrumbs(categories, slug),
+    { label: "Guides", href: "/blog" },
+    { label: postTitle },
   ];
 
   const schemaGraph = buildPostSchemaGraph(post, slug, categories, breadcrumbs);
@@ -140,8 +140,8 @@ export default async function PostPage({ params }: PageProps) {
             post.secondaryDownloadLabel || "Download"
           }
           appFacts={appFacts}
-          ratingValue={rating.value}
-          ratingCount={rating.count}
+          ratingValue={rating?.value}
+          ratingCount={rating?.count}
           theme={
             post.heroTheme === "gold" ||
             post.heroTheme === "amber" ||

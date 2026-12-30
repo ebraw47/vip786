@@ -1,11 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "@/types/post";
-import {
-  cleanExcerpt,
-  getFeaturedImage,
-  getPostCategories,
-} from "@/lib/post-utils";
+import { cleanExcerpt, getFeaturedImage } from "@/lib/post-utils";
 
 interface PostCardProps {
   post: Post;
@@ -14,13 +10,12 @@ interface PostCardProps {
 
 export default function PostCard({ post, compact = false }: PostCardProps) {
   const featured = getFeaturedImage(post);
-  const categories = getPostCategories(post);
   const title = post.title;
   const excerpt = cleanExcerpt(post.excerpt);
 
   if (compact) {
     return (
-      <article className="panel group rounded-lg transition hover:border-accent hover:shadow-[0_8px_32px_rgba(34,197,94,0.12)]">
+      <article className="panel group rounded-lg transition hover:border-accent hover:shadow-[0_8px_32px_rgba(240,193,75,0.16)]">
         <Link href={`/${post.slug}`} className="flex items-center gap-3 p-2.5">
           {featured ? (
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-surface-raised p-1">
@@ -54,7 +49,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
   }
 
   return (
-    <article className="panel group overflow-hidden rounded-xl transition hover:border-accent hover:shadow-[0_8px_32px_rgba(34,197,94,0.12)]">
+    <article className="panel group overflow-hidden rounded-xl transition hover:border-accent hover:shadow-[0_8px_32px_rgba(240,193,75,0.16)]">
       <Link href={`/${post.slug}`} className="block">
         {featured ? (
           <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-surface-raised p-6">
@@ -74,18 +69,11 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         )}
 
         <div className="p-5">
-          {categories.length > 0 && (
-            <div className="mb-2 flex flex-wrap gap-2">
-              {categories.slice(0, 2).map((cat) => (
-                <span
-                  key={cat.id}
-                  className="rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-xs font-medium text-accent-bright"
-                >
-                  {cat.name}
-                </span>
-              ))}
-            </div>
-          )}
+          <div className="mb-2 flex flex-wrap gap-2">
+            <span className="rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-xs font-medium text-accent-bright">
+              VIP786 Guide
+            </span>
+          </div>
 
           <h2 className="text-lg font-semibold leading-snug text-white group-hover:text-accent-bright">
             {title}

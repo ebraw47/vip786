@@ -334,17 +334,20 @@ export default function AnimatedPostHero({
             ({ratingCount.toLocaleString("en-US")} reviews)
           </span>
         </div>
-        <p className="post-hero-age inline-flex w-fit items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-200">
-          <span
-            className="post-hero-age-badge flex h-5 min-w-5 items-center justify-center rounded bg-amber-400 px-1 text-[10px] font-black text-black"
-            aria-hidden
-          >
-            18+
-          </span>
-          Adults only · under 18 not allowed
-        </p>
       </div>
     ) : null;
+
+  const ageRow = (
+    <p className="post-hero-age mt-3 inline-flex w-fit items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-200">
+      <span
+        className="post-hero-age-badge flex h-5 min-w-5 items-center justify-center rounded bg-amber-400 px-1 text-[10px] font-black text-black"
+        aria-hidden
+      >
+        18+
+      </span>
+      Adults only · under 18 not allowed
+    </p>
+  );
 
   const appFactsRow =
     factItems.length > 0 ? (
@@ -454,6 +457,7 @@ export default function AnimatedPostHero({
         </p>
       )}
       {ratingRow}
+      {ageRow}
       {downloadCta}
       {appFactsRow}
     </div>
@@ -522,6 +526,10 @@ export default function AnimatedPostHero({
               {ratingRow}
             </motion.div>
           ) : null}
+
+          <motion.div variants={fadeInUp} transition={defaultTransition}>
+            {ageRow}
+          </motion.div>
 
           {downloadCta ? (
             <motion.div variants={fadeInUp} transition={defaultTransition}>

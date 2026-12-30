@@ -31,7 +31,7 @@ export default function LegalPage({ title, description, children }: LegalPagePro
           {children}
         </div>
         <p className="mt-12 text-sm text-muted">
-          Last updated: September 2026 ·{" "}
+          Last updated: December 2026 ·{" "}
           <Link href="/contact-us" className="text-accent-bright hover:text-white">
             Contact us
           </Link>{" "}

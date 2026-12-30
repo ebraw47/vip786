@@ -7,16 +7,19 @@ export type ChatReply = {
 };
 
 export const CHAT_SUGGESTIONS = [
+  "Download",
   "Deposit",
   "Withdrawal",
   "Contact information",
-  "Games list",
 ] as const;
 
-function gameLinks(games: ChatGame[]) {
+function guideLinks() {
   return [
-    ...games.map((g) => ({ label: `${g.name} guide`, href: g.href })),
-    { label: "All casino guides", href: "/games/casino" },
+    { label: "Download VIP786", href: "/download-vip786" },
+    { label: "VIP786 Register", href: "/vip786-register" },
+    { label: "VIP786 Login", href: "/vip786-login" },
+    { label: "Deposit", href: "/deposit-money-in-vip786" },
+    { label: "Withdraw", href: "/withdraw-money-from-vip786" },
   ];
 }
 
@@ -27,71 +30,15 @@ function findMentionedGame(q: string, games: ChatGame[]): ChatGame | undefined {
   );
 }
 
-function gamesListReply(games: ChatGame[]): ChatReply {
-  if (games.length === 0) {
-    return {
-      text: "No game guides are published yet. Check back soon, or browse Games in the menu.",
-      links: [{ label: "Browse games", href: "/games/casino" }],
-    };
-  }
-
-  const names = games.map((g) => g.name).join(", ");
-  return {
-    text: `Current guides on APK Demon: ${names}. Tap a game below for the full install and payment notes.`,
-    links: gameLinks(games),
-  };
-}
-
-function depositReply(q: string, games: ChatGame[]): ChatReply {
-  const game = findMentionedGame(q, games);
-  if (game) {
-    return {
-      text: `${game.name}: ${game.depositNote}`,
-      links: [{ label: `${game.name} guide`, href: game.href }],
-    };
-  }
-
-  if (games.length === 0) {
-    return {
-      text: "Deposit steps live inside each game app. Publish a guide under content/posts and I’ll pull the deposit notes automatically.",
-      links: [{ label: "Browse games", href: "/games/casino" }],
-    };
-  }
-
-  return {
-    text: `Deposit methods differ by title (USDT, QR, JazzCash, EasyPaisa, etc.). Ask “deposit ${games[0].name}” for a specific game, or open a guide:`,
-    links: gameLinks(games),
-  };
-}
-
-function withdrawReply(q: string, games: ChatGame[]): ChatReply {
-  const game = findMentionedGame(q, games);
-  if (game) {
-    return {
-      text: `${game.name}: ${game.withdrawNote}`,
-      links: [{ label: `${game.name} guide`, href: game.href }],
-    };
-  }
-
-  return {
-    text: `Withdrawals are handled inside each game — not by ${BRAND.name}. Ask “withdraw ${games[0]?.name || "GAME"}” for guide notes, or open a title below.`,
-    links: gameLinks(games),
-  };
-}
-
 export function answerChat(input: string, games: ChatGame[] = []): ChatReply {
   const q = input.trim();
   if (!q) {
     return {
-      text: `Ask about deposit, withdrawal, contact information, or the games list. Desk email: ${BRAND.email}.`,
-      links: [
-        { label: "Contact us", href: "/contact-us" },
-        { label: "Games", href: "/games/casino" },
-      ],
+      text: `Ask about VIP786 download, deposit, withdrawal, or contact. Desk email: ${BRAND.email}.`,
+      links: guideLinks(),
     };
   }
 
-  // Contact first (before "support" style deposit confusion)
   if (
     /\b(contact|email|mail|inbox|reach|admin\s*email|helpline|contact\s+information|get\s+in\s+touch)\b/i.test(
       q
@@ -106,16 +53,14 @@ export function answerChat(input: string, games: ChatGame[] = []): ChatReply {
     };
   }
 
-  if (
-    /\b(games?\s+list|list\s+of\s+games|available\s+games|which\s+games|all\s+games|game\s+guides|what\s+games|show\s+(me\s+)?games)\b/i.test(
-      q
-    )
-  ) {
-    return gamesListReply(games);
-  }
-
   if (/\b(withdraw|withdrawal|cash\s*out|cashout|payout|redeem)\b/i.test(q)) {
-    return withdrawReply(q, games);
+    const game = findMentionedGame(q, games) ?? games[0];
+    return {
+      text: game
+        ? `${game.name}: ${game.withdrawNote}`
+        : "Open Withdraw, bind JazzCash or Easypaisa in your own name, then request a cash-out from the live minimum.",
+      links: [{ label: "Withdraw guide", href: "/withdraw-money-from-vip786" }],
+    };
   }
 
   if (
@@ -123,28 +68,26 @@ export function answerChat(input: string, games: ChatGame[] = []): ChatReply {
       q
     )
   ) {
-    return depositReply(q, games);
+    const game = findMentionedGame(q, games) ?? games[0];
+    return {
+      text: game
+        ? `${game.name}: ${game.depositNote}`
+        : "Open Deposit → Online deposit for JazzCash / EasyPaisa, or Crypto for USDT. Pay only the live order.",
+      links: [{ label: "Deposit guide", href: "/deposit-money-in-vip786" }],
+    };
   }
 
-  // Named game without deposit/withdraw keyword
-  const mentioned = findMentionedGame(q, games);
-  if (mentioned) {
-    const facts = [
-      mentioned.version ? `Version ${mentioned.version}` : null,
-      mentioned.size ? mentioned.size : null,
-      mentioned.platform || null,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-
+  if (/\b(register|signup|sign\s*up|create\s+account)\b/i.test(q)) {
     return {
-      text: `${mentioned.name}: ${mentioned.excerpt}${facts ? ` (${facts})` : ""}. Ask about deposit or withdrawal for payment notes.`,
-      links: [
-        { label: `Open ${mentioned.name}`, href: mentioned.href },
-        ...(mentioned.downloadLabel
-          ? [{ label: mentioned.downloadLabel, href: mentioned.href }]
-          : []),
-      ],
+      text: "VIP786 register is phone-only with +92, password or code, optional referral, and an 18+ tick.",
+      links: [{ label: "VIP786 Register", href: "/vip786-register" }],
+    };
+  }
+
+  if (/\b(login|log\s*in|sign\s*in|password)\b/i.test(q)) {
+    return {
+      text: "VIP786 login uses the same +92 phone field, password or code, Forgot Password, and Customer Service.",
+      links: [{ label: "VIP786 Login", href: "/vip786-login" }],
     };
   }
 
@@ -154,27 +97,23 @@ export function answerChat(input: string, games: ChatGame[] = []): ChatReply {
     )
   ) {
     return {
-      text: `APK Demon is a small editorial team in ${BRAND.foundingLocation}. We document apps/games — we do not operate them or hold player funds.`,
+      text: `VIP786 on ${BRAND.domain} is a guide desk in ${BRAND.foundingLocation}. We document the Game — we do not operate the wallet or hold player funds.`,
       links: [{ label: "Who we are", href: "/who-we-are" }],
     };
   }
 
   if (/\b(18\+|under\s*18|responsible\s+gam|adult|minor)\b/i.test(q)) {
     return {
-      text: "Real-money guides are 18+ only. Under 18 is not allowed.",
+      text: "VIP786 Game is 18+ only. Under 18 is not allowed.",
       links: [{ label: "Responsible gaming", href: "/responsible-gaming" }],
     };
   }
 
   if (/\b(download|apk|install|sideload)\b/i.test(q)) {
     return {
-      text: "Open a game guide → tap Download APK → allow Install unknown apps → install. Prefer our guide button over random WhatsApp files.",
-      links: gameLinks(games),
+      text: "Tap Download VIP786 APK → allow Install unknown apps → install from Downloads. Prefer this site’s button over random WhatsApp files.",
+      links: [{ label: "Download VIP786", href: "/download-vip786" }],
     };
-  }
-
-  if (/\b(games?|casino|catalog)\b/i.test(q)) {
-    return gamesListReply(games);
   }
 
   if (/^(hi|hello|hey|salam|assalam)\b/i.test(q)) {
@@ -183,34 +122,22 @@ export function answerChat(input: string, games: ChatGame[] = []): ChatReply {
 
   if (/^(thanks|thank\s*you|thx|ok|okay)\b/i.test(q)) {
     return {
-      text: "You're welcome. Ask about deposit, withdrawal, contact, or games anytime.",
+      text: "You're welcome. Ask about download, deposit, withdrawal, or contact anytime.",
       links: [{ label: "Contact us", href: "/contact-us" }],
     };
   }
 
   return {
-    text: `I auto-read every game guide on the site. Ask about deposit, withdrawal, contact (${BRAND.email}), or games list.`,
-    links: [
-      { label: "Contact us", href: "/contact-us" },
-      { label: "Games list", href: "/games/casino" },
-    ],
+    text: `I can help with VIP786 download, register, login, deposit, withdrawal, or contact (${BRAND.email}).`,
+    links: guideLinks(),
   };
 }
 
-export function welcomeMessage(games: ChatGame[] = []): ChatReply {
-  const count = games.length;
-  const preview =
-    count > 0
-      ? `I currently know ${count} guide${count === 1 ? "" : "s"}: ${games
-          .map((g) => g.name)
-          .slice(0, 6)
-          .join(", ")}${count > 6 ? "…" : ""}.`
-      : "New guides appear here automatically when you publish them.";
-
+export function welcomeMessage(_games: ChatGame[] = []): ChatReply {
   return {
-    text: `Welcome to ${BRAND.name}. Ask about deposit, withdrawal, contact information, or the games list. ${preview}`,
+    text: `Welcome to ${BRAND.name}. Ask about download, deposit, withdrawal, or contact information.`,
     links: [
-      { label: "Games list", href: "/games/casino" },
+      { label: "Download VIP786", href: "/download-vip786" },
       { label: "Contact", href: "/contact-us" },
       { label: `Email ${BRAND.email}`, href: `mailto:${BRAND.email}` },
     ],

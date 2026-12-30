@@ -12,8 +12,8 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mt-3 max-w-lg text-body">
-          This URL is gone or never existed. Browse current Android APK guides
-          instead of empty category archives.
+          This URL is gone or never existed. Open the VIP786 homepage or a
+          how-to guide instead.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
@@ -23,10 +23,10 @@ export default function NotFound() {
             Home
           </Link>
           <Link
-            href="/games/casino"
+            href="/download-vip786"
             className="rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-white transition hover:border-accent hover:text-accent-bright"
           >
-            Casino guides
+            Download VIP786
           </Link>
           <Link
             href="/blog"

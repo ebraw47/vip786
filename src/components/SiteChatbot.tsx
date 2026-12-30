@@ -90,12 +90,12 @@ export default function SiteChatbot({ games = EMPTY_GAMES }: SiteChatbotProps) {
   }
 
   return (
-    <div className="site-chatbot fixed bottom-5 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-8 sm:right-6">
+    <div className="site-chatbot fixed bottom-[4.6rem] right-4 z-[60] flex flex-col items-end gap-3 md:bottom-8 md:right-6">
       {open ? (
         <div
           id={panelId}
           role="dialog"
-          aria-label="APK Demon robot chatbot"
+          aria-label="VIP786 robot chatbot"
           className="site-chatbot-panel flex h-[min(30rem,72vh)] w-[min(22.5rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.35rem] border border-accent/30 bg-[#07110f]/95 shadow-[0_22px_60px_rgba(0,0,0,0.55)] backdrop-blur-xl"
         >
           <div className="relative overflow-hidden border-b border-white/5 px-4 py-3.5">
@@ -113,7 +113,7 @@ export default function SiteChatbot({ games = EMPTY_GAMES }: SiteChatbotProps) {
                 </span>
                 <div>
                   <p className="font-display text-sm font-semibold tracking-tight text-white">
-                    Demon Bot
+                    VIP786 Bot
                   </p>
                   <p className="flex items-center gap-1.5 text-[11px] text-accent-bright">
                     <span className="site-chatbot-online h-1.5 w-1.5 rounded-full bg-accent" />
@@ -227,7 +227,7 @@ export default function SiteChatbot({ games = EMPTY_GAMES }: SiteChatbotProps) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={panelId}
-          aria-label={open ? "Close chatbot" : "Open Demon Bot"}
+          aria-label={open ? "Close chatbot" : "Open VIP786 Bot"}
           className="site-chatbot-launcher group relative flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full border border-accent/40 bg-gradient-to-br from-[#13241f] via-[#0d1916] to-[#050c0a] shadow-[0_12px_36px_rgba(0,0,0,0.5),0_0_0_4px_rgba(52,211,153,0.12)] transition hover:scale-105 hover:border-accent hover:shadow-[0_14px_40px_rgba(52,211,153,0.28)]"
         >
           <span className="site-chatbot-ring pointer-events-none absolute inset-0 rounded-full" />

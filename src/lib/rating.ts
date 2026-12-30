@@ -14,10 +14,10 @@ function hashSlug(slug: string): number {
 }
 
 /**
- * Prefer explicit frontmatter rating when set; otherwise a stable slug-based fallback.
- * Use real review figures when known — avoid inflated AggregateRating in schema.
+ * Only return a rating when frontmatter has real figures.
+ * Do not invent AggregateRating counts for schema or the hero.
  */
-export function getPostRating(post: Post): PostRatingData {
+export function getPostRating(post: Post): PostRatingData | null {
   const explicitValue = post.ratingValue;
   const explicitCount = post.ratingCount;
 
@@ -36,15 +36,7 @@ export function getPostRating(post: Post): PostRatingData {
     };
   }
 
-  const hash = hashSlug(post.slug);
-
-  // 4.5 – 5.0 in 0.1 steps
-  const value = Math.round((4.5 + (hash % 6) * 0.1) * 10) / 10;
-
-  // Stable review count in a broad public range
-  const count = 12_400 + (hash % 186_000);
-
-  return { value, count };
+  return null;
 }
 
 /** Stable fallback app facts when frontmatter omits version / size / etc. */

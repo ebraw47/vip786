@@ -5,7 +5,7 @@ import { buildSiteMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildSiteMetadata(
   "Privacy Policy",
-  `How APK Demon handles visitor data on ${BRAND.domain}: logs, cookies, email, and your rights.`,
+  `How VIP786 handles visitor data on ${BRAND.domain}: server logs, cookies, email you send, and your rights as a reader in Pakistan.`,
   "/privacy-policy"
 );
 
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
       description={`What ${BRAND.domain} collects and what it does not.`}
     >
       <p>
-        This policy applies to <strong>APK Demon</strong> when you browse{" "}
+        This policy applies to <strong>VIP786</strong> when you browse{" "}
         {BRAND.domain} (the &quot;Site&quot;). It was written for this brand. It
         is not a generator template reused from another website.
       </p>

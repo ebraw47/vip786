@@ -4,7 +4,7 @@ import { buildSiteMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildSiteMetadata(
   "Responsible Gaming",
-  "APK Demon notes for real-money Android games: 18+ only, spend limits, and when to stop.",
+  "VIP786 notes for real-money play in Pakistan: 18+ only, spend limits, bonus caution, and when to stop. Adults 18+ only.",
   "/responsible-gaming"
 );
 
@@ -12,20 +12,17 @@ export default function ResponsibleGamingPage() {
   return (
     <LegalPage
       title="Responsible Gaming"
-      description="For titles that take real money. The rest of the catalog is still just information."
+      description="VIP786 Game can take real money. Treat every deposit as money you may not see again."
     >
       <p>
-        APK Demon now covers everyday Android apps and games. This page
-        applies when a guide is about real-money play — casino, card, or
-        earning titles that ask for a deposit. Those apps can cost more than
-        time. Treat every deposit as money you may not see again.
+        VIP786 Game is a real-money lobby. This page applies when you deposit
+        or play. The app can cost more than time. Treat every deposit as money
+        you may not see again.
       </p>
       <h2 className="text-xl font-semibold text-foreground">Age line</h2>
       <p>
-        Real-money titles we cover are for people{" "}
-        <strong>18 years or older</strong>. If you are younger, do not install
-        those apps. Tools, social, and other non-wagering guides are still
-        general information — sideload them only if you understand the risk.
+        VIP786 Game is for people <strong>18 years or older</strong>. If you
+        are younger, do not install the APK or create an account.
       </p>
       <h2 className="text-xl font-semibold text-foreground">Rules we ask you to set first</h2>
       <ul className="list-disc space-y-2 pl-6">

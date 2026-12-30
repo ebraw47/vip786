@@ -5,7 +5,7 @@ import { buildSiteMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildSiteMetadata(
   "Disclaimer",
-  "APK Demon disclaimer: informational app and game guides only, no earnings promise, and third-party APK risk on apkdemon.com.pk.",
+  "VIP786 disclaimer: informational Game APK guides only, no earnings promise, and third-party APK risk on vip786.pro for adults 18+.",
   "/disclaimer"
 );
 
@@ -17,7 +17,7 @@ export default function DisclaimerPage() {
     >
       <p>
         Everything on <strong>{BRAND.domain}</strong> is general information.
-        Using APK Demon means you accept the limits below.
+        Using VIP786 means you accept the limits below.
       </p>
       <h2 className="text-xl font-semibold text-foreground">Not advice</h2>
       <p>
@@ -28,8 +28,7 @@ export default function DisclaimerPage() {
       </p>
       <h2 className="text-xl font-semibold text-foreground">No income claim</h2>
       <p>
-        APK Demon does not say you will earn PKR from any title we cover,
-        including earning apps or real-money games. Screenshots of a
+        VIP786 does not say you will earn PKR from the Game. Screenshots of a
         withdrawal, or a reader story, are not a forecast. Results depend on
         the operator, your activity, and rules we do not control.
       </p>
@@ -49,12 +48,12 @@ export default function DisclaimerPage() {
       <h2 className="text-xl font-semibold text-foreground">Outbound links</h2>
       <p>
         A guide may point to an official site, a store listing, or a download
-        host. Those destinations have their own policies. APK Demon is not
+        host. Those destinations have their own policies. VIP786 is not
         responsible for what they collect or serve.
       </p>
       <h2 className="text-xl font-semibold text-foreground">Liability</h2>
       <p>
-        To the fullest extent Pakistani law allows, APK Demon and its writers
+        To the fullest extent Pakistani law allows, VIP786 and its writers
         are not liable for loss tied to using this Site or any app mentioned
         here — including lost funds, device damage, or account closure.
       </p>

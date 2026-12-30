@@ -1,7 +1,3 @@
-import {
-  getAllCategoryHrefs,
-  getCategoryTree,
-} from "@/lib/categories";
 import { getSiteUrl } from "@/lib/seo";
 import { getAllPostSlugs, getAllPostsWithMedia } from "@/lib/posts";
 import { getFeaturedImage } from "@/lib/post-utils";
@@ -78,6 +74,11 @@ export async function buildPagesSitemapEntries() {
   const staticRoutes = [
     { loc: siteUrl, lastmod: now, changefreq: "daily", priority: "1.0" },
     { loc: `${siteUrl}/blog`, lastmod: now, changefreq: "daily", priority: "0.9" },
+    { loc: `${siteUrl}/download-vip786`, lastmod: now, changefreq: "weekly", priority: "0.9" },
+    { loc: `${siteUrl}/vip786-register`, lastmod: now, changefreq: "weekly", priority: "0.9" },
+    { loc: `${siteUrl}/vip786-login`, lastmod: now, changefreq: "weekly", priority: "0.9" },
+    { loc: `${siteUrl}/deposit-money-in-vip786`, lastmod: now, changefreq: "weekly", priority: "0.9" },
+    { loc: `${siteUrl}/withdraw-money-from-vip786`, lastmod: now, changefreq: "weekly", priority: "0.9" },
     // /search intentionally omitted — utility page, noindex (soft-404 risk when empty)
     { loc: `${siteUrl}/about-us`, lastmod: now, changefreq: "monthly", priority: "0.7" },
     { loc: `${siteUrl}/who-we-are`, lastmod: now, changefreq: "monthly", priority: "0.6" },
@@ -94,7 +95,7 @@ export async function buildPagesSitemapEntries() {
   ];
 
   try {
-    const [slugs, tree] = await Promise.all([getAllPostSlugs(), getCategoryTree()]);
+    const slugs = await getAllPostSlugs();
 
     const postRoutes = slugs.map((slug) => ({
       loc: `${siteUrl}/${slug}`,
@@ -103,28 +104,9 @@ export async function buildPagesSitemapEntries() {
       priority: "0.8",
     }));
 
-    // Only index live category archives (casino). Dead /apps/* and non-casino
-    // /games/* return 404 and must stay out of the sitemap.
-    const categoryRoutes = getAllCategoryHrefs(tree)
-      .filter((href) => href === "/games/casino")
-      .map((href) => ({
-        loc: `${siteUrl}${href}`,
-        lastmod: now,
-        changefreq: "weekly" as const,
-        priority: "0.7",
-      }));
-
-    return [...staticRoutes, ...postRoutes, ...categoryRoutes];
+    return [...staticRoutes, ...postRoutes];
   } catch {
-    const categoryRoutes = getAllCategoryHrefs()
-      .filter((href) => href === "/games/casino")
-      .map((href) => ({
-        loc: `${siteUrl}${href}`,
-        lastmod: now,
-        changefreq: "weekly" as const,
-        priority: "0.7",
-      }));
-    return [...staticRoutes, ...categoryRoutes];
+    return staticRoutes;
   }
 }
 

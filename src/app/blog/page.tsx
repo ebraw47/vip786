@@ -14,8 +14,8 @@ import { getPosts } from "@/lib/posts";
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildSiteMetadata(
-  "APK Guides for Pakistan",
-  "Browse APK Demon guides for Android apps and games — install paths written for readers in Pakistan.",
+  "VIP786 Game Guides Pakistan 2026",
+  "Browse VIP786 Game guides for Android in Pakistan — APK download, bonus and VIP rewards, and safety notes for adults 18+ only.",
   "/blog"
 );
 
@@ -40,8 +40,8 @@ export default async function BlogPage() {
       buildBreadcrumbSchema(breadcrumbs, pageUrl),
       buildCollectionPageSchema(
         pageUrl,
-        "APK Guides for Pakistan",
-        "Browse APK Demon guides for Android apps and games — install paths written for readers in Pakistan.",
+        "VIP786 Game Guides Pakistan 2026",
+        "Browse VIP786 Game guides for Android in Pakistan — APK download, bonus and VIP rewards, and safety notes for adults 18+ only.",
         posts.map((post) => `${getSiteUrl().replace(/\/$/, "")}/${post.slug}`)
       ),
     ],
@@ -52,10 +52,10 @@ export default async function BlogPage() {
       <JsonLd data={schemaGraph} />
       <div className="mx-auto max-w-5xl px-5 py-10 sm:px-6 sm:py-12">
         <FadeIn>
-          <h1 className="text-3xl font-bold tracking-tight text-white">Guide library</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-white">VIP786 guides</h1>
           <p className="mt-2 text-body">
-            Install paths for Android apps and games that Pakistani readers are
-            actually searching for.
+            Only the VIP786 searches that ranking pages and FAQs actually cover:
+            the APK guide, bonus and VIP rewards, and safety checks.
           </p>
         </FadeIn>
 

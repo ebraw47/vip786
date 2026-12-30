@@ -2,9 +2,9 @@ import Image from "next/image";
 import { getSiteName } from "@/lib/seo";
 
 const LOGO = {
-  src: "/images/brand/apkdemon-logo.webp",
-  width: 640,
-  height: 279,
+  src: "/images/brand/vip786-header-logo.webp",
+  width: 300,
+  height: 90,
 } as const;
 
 type BrandLogoProps = {
@@ -19,7 +19,7 @@ export default function BrandLogo({
   return (
     <Image
       src={LOGO.src}
-      alt={getSiteName()}
+      alt={`${getSiteName()} logo`}
       width={LOGO.width}
       height={LOGO.height}
       className={className}

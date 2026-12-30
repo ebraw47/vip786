@@ -5,7 +5,7 @@ import { buildSiteMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildSiteMetadata(
   "DMCA Policy",
-  `How to send a copyright complaint to APK Demon. We review notices and correct or remove pages on ${BRAND.domain} when a claim is valid.`,
+  `How to send a copyright complaint to VIP786. We review notices and correct or remove pages on ${BRAND.domain} when a claim is valid and complete.`,
   "/dmca"
 );
 
@@ -16,14 +16,14 @@ export default function DmcaPage() {
       description="How copyright owners can ask us to fix or take down a page."
     >
       <p>
-        <strong>APK Demon</strong> publishes editorial guides on{" "}
+        <strong>VIP786</strong> publishes Game guides on{" "}
         {BRAND.domain}. The words, screenshots we capture, and layout of this
         Site belong to us unless a page says otherwise. The Android apps we
         write about belong to their owners. We do not claim those trademarks or
         binaries.
       </p>
       <p>
-        This page explains how to send a copyright complaint. APK Demon is
+        This page explains how to send a copyright complaint. VIP786 is
         based in Pakistan. We still review notices in the style used by the
         U.S. Digital Millennium Copyright Act because hosts and search engines
         expect that format. A complete notice gets a faster, clearer reply.
@@ -56,7 +56,7 @@ export default function DmcaPage() {
           registration number if you have one, or a link to the original
         </li>
         <li>
-          The exact APK Demon URL or URLs. A homepage link is not enough if
+          The exact VIP786 URL or URLs. A homepage link is not enough if
           the issue is one article
         </li>
         <li>
@@ -97,7 +97,7 @@ export default function DmcaPage() {
 
       <h2 className="text-xl font-semibold text-foreground">Our own copyright</h2>
       <p>
-        Copying APK Demon guides onto another site, spinning the install
+        Copying VIP786 guides onto another site, spinning the install
         steps, or scraping the full article set without permission is also a
         copyright issue. Write to {BRAND.email} if you found a clone. Linking
         to a single page with a short quotation is usually fine. Republishing

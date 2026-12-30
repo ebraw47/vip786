@@ -6,8 +6,8 @@ import { BRAND } from "@/lib/brand";
 import { buildSiteMetadata, getSiteName } from "@/lib/seo";
 
 export const metadata: Metadata = buildSiteMetadata(
-  "Contact APK Demon",
-  "Email APK Demon with a broken step, an outdated screenshot, or a title you want reviewed on apkdemon.com.pk.",
+  "Contact VIP786 Guide Desk",
+  "Email the VIP786 desk with a broken step, an outdated screenshot, or a cashier change on vip786.pro. We do not recover Game accounts.",
   "/contact-us"
 );
 
@@ -27,18 +27,17 @@ export default function ContactUsPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Contact APK Demon
+              Contact VIP786
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-body">
-              Use email for a correction, a missing screenshot, or a title you
-              think deserves a guide. We read the inbox. We do not recover
-              third-party app or game accounts.
+              Use email for a correction or a missing screenshot. We do not
+              recover VIP786 accounts, OTPs, or wallet transfers.
             </p>
 
             <div className="mt-10 space-y-6">
               <div className="panel rounded-2xl p-6">
                 <p className="text-sm font-semibold uppercase tracking-wider text-muted">
-                  Editorial desk
+                  Guide desk
                 </p>
                 <a
                   href={`mailto:${contactEmail}`}
@@ -56,38 +55,25 @@ export default function ContactUsPage() {
                   Most notes get an answer within two to three working days.
                 </p>
               </div>
-
-              <div className="panel rounded-2xl p-6">
-                <p className="text-sm font-semibold uppercase tracking-wider text-muted">
-                  What helps us fix a page
-                </p>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-body">
-                  <li>The full APK Demon URL</li>
-                  <li>The step that failed, in your own words</li>
-                  <li>A screenshot of the current app screen</li>
-                </ul>
-              </div>
             </div>
           </div>
 
           <div className="panel rounded-2xl p-8">
             <h2 className="text-lg font-semibold text-white">Open your mail app</h2>
             <p className="mt-2 text-sm text-body">
-              This starts a message with an APK Demon subject line already
-              filled in.
+              This starts a message with a VIP786 subject line already filled in.
             </p>
             <a
-              href={`mailto:${contactEmail}?subject=APK%20Junction%20-%20Guide%20note`}
+              href={`mailto:${contactEmail}?subject=VIP786%20guide%20note`}
               className="btn-primary mt-6 flex w-full items-center justify-center rounded-xl px-6 py-3.5 text-sm"
             >
               Email the desk
             </a>
             <p className="mt-6 text-xs leading-relaxed text-muted">
-              Withdrawal problems, OTPs, and banned accounts belong with the
-              app&apos;s own support. We can only edit what this website says.
+              Withdrawal problems, OTPs, and banned accounts belong with in-app
+              Customer Service. We can only edit what this website says.
             </p>
             <div className="mt-8 border-t border-border-strong pt-6">
-              <p className="text-sm text-muted">Useful before you write:</p>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
                   <Link href="/disclaimer" className="text-accent-bright hover:underline">
@@ -97,16 +83,6 @@ export default function ContactUsPage() {
                 <li>
                   <Link href="/responsible-gaming" className="text-accent-bright hover:underline">
                     Responsible Gaming
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/privacy-policy" className="text-accent-bright hover:underline">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/dmca" className="text-accent-bright hover:underline">
-                    DMCA
                   </Link>
                 </li>
               </ul>

@@ -1,6 +1,6 @@
 {
-  "name": "APK Demon",
-  "short_name": "APK Demon",
+  "name": "VIP786",
+  "short_name": "VIP786",
   "icons": [
     {
       "src": "/favicon/web-app-manifest-192x192.png",
@@ -15,8 +15,8 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#050c0a",
-  "background_color": "#000000",
+  "theme_color": "#7a0c12",
+  "background_color": "#4a070c",
   "display": "standalone",
   "start_url": "/"
 }
